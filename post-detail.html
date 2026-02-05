@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Details - NextGen Digital Hub</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23007bff'>📝</text></svg>">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .post-detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            margin-top: 80px;
+        }
+
+        .post-detail-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeIn 1s ease;
+        }
+
+        .post-detail-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+            animation: slideInDown 0.8s ease;
+        }
+
+        .post-detail-meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            color: #666;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .post-detail-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            animation: zoomIn 0.8s ease;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .post-inline-image {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 1rem 0 2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+        }
+
+        .post-detail-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            animation: fadeIn 1s ease 0.5s both;
+        }
+
+        .post-detail-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            animation: slideIn 0.8s ease;
+        }
+
+        .back-button:hover {
+            background: #0056b3;
+            transform: translateX(-5px);
+        }
+
+        .post-detail-header .date {
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .post-detail-container {
+                padding: 1.5rem;
+                margin-top: 70px;
+            }
+
+            .post-detail-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .post-detail-meta {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .post-detail-image {
+                max-height: 380px;
+            }
+
+            .post-inline-image {
+                max-height: 320px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .post-detail-container {
+                padding: 1rem;
+            }
+
+            .post-detail-header h1 {
+                font-size: 1.9rem;
+            }
+
+            .post-detail-content {
+                font-size: 1rem;
+            }
+
+            .post-detail-image {
+                max-height: 300px;
+            }
+
+            .post-inline-image {
+                max-height: 260px;
+            }
+
+            .back-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar animate-fade">
+        <div class="nav-container">
+            <div class="logo"><img src="C:\Users\lenovo\Downloads\ChatGPT Image Feb 4, 2026, 12_14_10 PM.png" alt="Blog Logo" class="logo-img"></div>
+            <ul class="nav-menu animate-slide">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#posts">Posts</a></li>
+                <li><a href="index.html#about">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="post-detail-container">
+        <a href="index.html#posts" class="back-button animate-slide">← Back to Posts</a>
+        
+        <article id="post-detail" class="post-detail-header animate-fade">
+            <h1 id="post-title" class="animate-slide">Post Title</h1>
+            <div class="post-detail-meta animate-fade">
+                <span id="post-date">Date</span>
+                <span id="post-category">Category</span>
+            </div>
+        </article>
+
+        <img id="post-image" src="" alt="Post Image" class="post-detail-image animate-zoom">
+
+        <div class="post-detail-content animate-fade" id="post-content">
+            <!-- Content will be loaded here -->
+        </div>
+    </div>
+
+    <footer class="footer animate-slide-up">
+        <p class="animate-fade animate-delay-1">&copy; 2026 MyBlog. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Post data
+        const posts = {
+            1: {
+                title: 'Digital Marketing',
+                image: 'C:\\Users\\lenovo\\Downloads\\wp3950068.jpg',
+                date: 'Jan 15, 2026',
+                category: 'Marketing',
+                content: `
+                    <h2>Digital Marketing: A Smart Way to Grow Your Business Online</h2>
+                    <p>In today's digital world, customers spend most of their time online. They search on Google, scroll on social media, watch videos, and read blogs before buying any product or service. This is where <strong>digital marketing</strong> becomes very important for every business.</p>
+                    <img src="C:\\Users\\lenovo\\Downloads\\ChatGPT Image Feb 4, 2026, 01_30_34 PM.png" alt="Digital marketing visual" class="post-inline-image">
+                    <p>Digital marketing helps companies reach the right audience, increase brand awareness, and generate more leads at a lower cost than traditional marketing.</p>
+                    <p>Let's understand it in a simple way.</p>
+                    <hr>
+                    <h3>What Is Digital Marketing?</h3>
+                    <p>Digital marketing is the promotion of products or services using the internet and digital platforms such as:</p>
+                    <ul>
+                        <li>Search engines (Google, Bing)</li>
+                        <li>Social media (Facebook, Instagram, LinkedIn)</li>
+                        <li>Email marketing</li>
+                        <li>Websites and blogs</li>
+                        <li>Online advertisements</li>
+                    </ul>
+                    <p>The main goal is to connect with customers where they already spend their time - online.</p>
+                    <hr>
+                    <h3>Key Types of Digital Marketing</h3>
+                    <h4>1. Search Engine Optimization (SEO)</h4>
+                    <p>SEO helps your website appear on the first page of Google when people search for your services.</p>
+                    <p><strong>Example:</strong> If you run a bakery and people search "best bakery near me," SEO helps your website show at the top.</p>
+                    <p><strong>Benefits:</strong></p>
+                    <ul>
+                        <li>More website traffic</li>
+                        <li>Better brand trust</li>
+                        <li>Long-term results</li>
+                    </ul>
+                    <hr>
+                    <h4>2. Social Media Marketing</h4>
+                    <p>This includes promoting your business on platforms like Facebook, Instagram, and LinkedIn.</p>
+                    <p>You can:</p>
+                    <ul>
+                        <li>Share posts and videos</li>
+                        <li>Run ads</li>
+                        <li>Connect directly with customers</li>
+                    </ul>
+                    <p>It helps build relationships and grow your brand.</p>
+                    <hr>
+                    <h4>3. Pay-Per-Click Advertising (PPC)</h4>
+                    <p>PPC is paid advertising where you only pay when someone clicks your ad.</p>
+                    <p><strong>Example:</strong> Google Ads or Facebook Ads.</p>
+                    <p>It gives quick results and is great for promotions and lead generation.</p>
+                    <hr>
+                    <h4>4. Content Marketing</h4>
+                    <p>Content marketing focuses on creating helpful content such as:</p>
+                    <ul>
+                        <li>Blog posts</li>
+                        <li>Videos</li>
+                        <li>Infographics</li>
+                    </ul>
+                    <p>Good content builds trust and brings customers naturally to your website.</p>
+                    <hr>
+                    <h4>5. Email Marketing</h4>
+                    <p>Email marketing helps you stay connected with customers by sending:</p>
+                    <ul>
+                        <li>Offers</li>
+                        <li>Newsletters</li>
+                        <li>Updates</li>
+                    </ul>
+                    <p>It is cost-effective and improves customer loyalty.</p>
+                    <hr>
+                    <h3>Real-Life Example</h3>
+                    <p>A small clothing store wanted more online sales.</p>
+                    <p>What they did:</p>
+                    <ul>
+                        <li>Created a website</li>
+                        <li>Used SEO to rank for "fashion store online"</li>
+                        <li>Posted daily on Instagram</li>
+                        <li>Ran small Facebook ads</li>
+                    </ul>
+                    <p><strong>Result after 6 months:</strong></p>
+                    <ul>
+                        <li>Website traffic increased by 70%</li>
+                        <li>Online sales doubled</li>
+                        <li>More local customers discovered the brand</li>
+                    </ul>
+                    <p>This shows how digital marketing can transform a business.</p>
+                    <hr>
+                    <h3>Why Your Business Needs Digital Marketing</h3>
+                    <ul>
+                        <li>Reach more customers</li>
+                        <li>Build strong online presence</li>
+                        <li>Increase sales and leads</li>
+                        <li>Track performance easily</li>
+                        <li>Compete with bigger brands</li>
+                    </ul>
+                    <p>No matter if you are a startup, small business, or large company - digital marketing is essential.</p>
+                    <hr>
+                    <h3>Final Thoughts</h3>
+                    <p>Digital marketing is not just a trend. It is the future of business growth.</p>
+                    <p>By using SEO, social media, content, and online advertising, you can reach the right people at the right time and grow your business faster.</p>
+                    <p>If you want long-term success in today’s online world, investing in digital marketing is the smartest decision.</p>
+                `
+            },
+            2: {
+                title: 'Search Engine Optimization',
+                image: 'C:\\Users\\lenovo\\Downloads\\072020-SEO-Blog.png',
+                date: 'Feb 01, 2026',
+                category: 'SEO',
+                content: `
+                    <p>Search Engine Optimization (SEO) is the practice of optimizing your website to improve its visibility in search engine results. It's a crucial aspect of digital marketing that can significantly impact your online presence and business success.</p>
+                    <p>SEO involves a combination of technical, on-page, and off-page optimization strategies designed to make your website more attractive to search engines and users alike.</p>
+                    <p><strong>Essential SEO Practices:</strong></p>
+                    <p>To achieve better search rankings, you need to focus on keyword research, creating high-quality content, optimizing meta tags, improving site speed, building quality backlinks, and ensuring mobile-friendliness.</p>
+                    <p>Search engines like Google use complex algorithms to determine which websites should rank highest for specific queries. By understanding how these algorithms work and implementing best practices, you can improve your website's chances of ranking well.</p>
+                    <p>Remember that SEO is a long-term strategy. Results don't happen overnight, but with consistent effort and the right approach, you can see significant improvements in your search rankings and organic traffic over time.</p>
+                `
+            },
+            3: {
+                title: 'Staff Augmentation',
+                image: 'C:\\Users\\lenovo\\Downloads\\the-importance-of-it-staff-augmentation-for-an-it-organization-banner.jpg',
+                date: 'Jan 28, 2026',
+                category: 'Technology',
+                content: `
+                    <p>Staff augmentation is a strategic approach to business growth that involves bringing in external talent to supplement your existing team. It's particularly valuable for IT organizations looking to scale operations, meet project deadlines, or access specialized expertise.</p>
+                    <p>In today's fast-paced business environment, companies often face the challenge of rapidly scaling their teams to meet changing project requirements. Staff augmentation offers a flexible solution that allows organizations to expand their workforce without the long-term commitment of permanent hires.</p>
+                    <p><strong>Benefits of Staff Augmentation:</strong></p>
+                    <p>Staff augmentation provides flexibility, cost-effectiveness, and access to specialized skills. It allows you to quickly respond to market changes, manage workload fluctuations, and access talent pools that might not be available locally.</p>
+                    <p>Whether you need additional developers, quality assurance specialists, project managers, or other IT professionals, staff augmentation can help you build a more effective and efficient team.</p>
+                    <p>By choosing the right staff augmentation partner, you can ensure that your organization has the talent and resources needed to succeed in today's competitive business landscape.</p>
+                `
+            }
+            ,
+            4: {
+                title: 'UX Design Tips',
+                image: 'C:\\Users\\lenovo\\Downloads\\1_UHPN1RJg7c1ce1Mxuoqwkw.jpg',
+                date: 'Mar 05, 2026',
+                category: 'Design',
+                content: `
+                    <p>Great UX design starts with understanding your users. Conduct research, create personas, and iterate on prototypes to improve usability.</p>
+                    <p>Prioritize clarity, accessibility, and consistency to deliver delightful experiences that meet user needs.</p>
+                `
+            },
+            5: {
+                title: 'Cloud Migration Strategies',
+                image: 'C:\\Users\\lenovo\\Downloads\\Cloud Migration Strategy.webp',
+                date: 'Mar 12, 2026',
+                category: 'Cloud',
+                content: `
+                    <p>Successful cloud migrations require careful planning: assess workloads, choose the right migration strategy, and ensure robust security and monitoring.</p>
+                    <p>Consider hybrid approaches, cost management, and testing to minimize downtime and risk.</p>
+                `
+            }
+        };
+
+        // Get post ID from URL
+        function getPostIdFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('id');
+        }
+
+        // Load post details
+        function loadPostDetails() {
+            const postId = getPostIdFromURL();
+            const post = posts[postId];
+
+            if (post) {
+                document.getElementById('post-title').textContent = post.title;
+                document.getElementById('post-image').src = post.image;
+                document.getElementById('post-date').textContent = post.date;
+                document.getElementById('post-category').textContent = post.category;
+
+                const contentEl = document.getElementById('post-content');
+                contentEl.innerHTML = post.content;
+
+                const contentItems = contentEl.querySelectorAll('h2, h3, h4, p, ul, ol, img, hr');
+                contentItems.forEach((el, index) => {
+                    if (el.tagName === 'IMG') {
+                        el.classList.add('post-inline-image');
+                        el.classList.add('animate-zoom');
+                    } else {
+                        el.classList.add('animate-fade');
+                    }
+                    el.style.animationDelay = `${Math.min(index * 0.08, 1.2)}s`;
+                });
+            } else {
+                document.querySelector('.post-detail-container').innerHTML = '<h2>Post not found</h2>';
+            }
+        }
+
+        // Load post details when page loads
+        document.addEventListener('DOMContentLoaded', loadPostDetails);
+    </script>
+</body>
+</html>
